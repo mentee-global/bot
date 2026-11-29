@@ -6,12 +6,12 @@ Bot for the [menteeglobal.org](https://menteeglobal.org) platform. It guides pla
 
 This is a monorepo with two independent projects — no root-level package manager or build orchestrator. `cd` into the relevant subproject before running any commands.
 
-- [`backend/`](./backend) — FastAPI service (Python 3.14)
+- [`backend/`](./backend) — FastAPI service (Python 3.13 or later)
 - [`frontend/`](./frontend) — TanStack Start app (React 19, Vite, Tailwind 4)
 
 See [`backend/README.md`](./backend/README.md) and [`frontend/README.md`](./frontend/README.md) for project details.
 
-<img width="1216" height="809" alt="Screenshot 2026-06-05 at 4 55 17 PM" src="https://github.com/user-attachments/assets/98675a9f-8d51-4541-85e9-3a7b8167b2bd" />
+<img width="1216" height="809" alt="MENTEE Bot chat signed in as Juan Mentee, with the conversation list on the left. The user asks “Find scholarships that fit my profile” and the mentor lists Chevening Scholarships (UK) and DAAD Scholarships (Germany)." src="https://github.com/user-attachments/assets/98675a9f-8d51-4541-85e9-3a7b8167b2bd" />
 
 ## Local setup
 

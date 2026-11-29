@@ -146,7 +146,7 @@ For an emergency security fix that needs a sub-24h release, add the package to `
 
 `.env.local` (see `.env.example`):
 
-- `VITE_API_URL` — backend base URL (default `http://localhost:8000`).
+- `VITE_API_URL` — backend base URL (default `http://localhost:8001`).
 - `VITE_POSTHOG_KEY` / `VITE_POSTHOG_HOST` — optional analytics.
 
 ## Tooling Conventions

@@ -4,7 +4,7 @@ FastAPI service for the Mentee bot. Sister project: `../frontend` (TanStack Star
 
 ## Stack
 
-- Python 3.14 (`.venv/`, managed by [uv](https://docs.astral.sh/uv/))
+- Python 3.13 or later (`.venv/`, managed by [uv](https://docs.astral.sh/uv/))
 - FastAPI 0.141 (`[standard]` extra — pulls in `fastapi-cli` + `uvicorn[standard]`)
 - Pydantic 2.13 + `pydantic-settings`; Pydantic AI 2.x
 - httpx 0.28
@@ -40,7 +40,7 @@ Hexagonal-lite: the service layer talks to abstract ports, so implementations sw
 
 - `app/agents/base.py::AgentPort` — swap `MockAgent` for OpenAI / pydantic-ai / Perplexity.
 - `app/services/thread_store.py::ThreadStore` — swap in-memory for Postgres / Mongo.
-- `app/api/routes/auth.py` — stub OAuth; real MenteeGlobal flow will replace the callback body only.
+- `app/api/routes/auth.py` — `MenteeOAuthClient` in `app/auth/oauth_client.py` uses the `MENTEE_OAUTH_*` settings. `GET /api/auth/login` redirects to the MENTEE authorize URL or directly to the frontend if the HttpOnly session cookie identifies a session that is still fresh. `GET /api/auth/callback` exchanges the authorization code, sets the HttpOnly session cookie (default name `mentee_session`), and redirects to the frontend. OAuth failures redirect to `{frontend}/auth/error`. The auth router also serves `GET /api/auth/me` and `POST /api/auth/logout`. Another organization needs to adapt the integration to its own OAuth provider.
 - `app/api/deps.py` — process-wide singletons for store / agent / service / sessions, plus `require_session` / `optional_session` cookie dependencies.
 
 Session auth uses an HttpOnly `mentee_session` cookie (`SESSION_COOKIE`) set by `GET /api/auth/callback`. Route handlers take `Annotated[str, Depends(require_session)]` to gate access.
